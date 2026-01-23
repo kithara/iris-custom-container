@@ -7,7 +7,7 @@ git add .
 git commit -m "Initial monorepo setup in projects folder"
 
 ## 2. Link to your renamed GitHub repo
-git remote add origin https://github.com/kithara/YOUR_RENAMED_REPO.git
+git remote add origin https://github.com/kithara/vertex-ai-ml.git
 
 ## 3. Push (One last PAT entry!)
 git push -u origin main
