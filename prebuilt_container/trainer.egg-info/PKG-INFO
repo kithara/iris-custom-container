@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: trainer
+Version: 0.2
+Summary: My prebuld training application with arguments.
+Requires-Dist: gcsfs>=2021.4.0
+Dynamic: requires-dist
+Dynamic: summary

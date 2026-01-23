@@ -1,0 +1,10 @@
+# Python noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ML noise
+*.pkl
+*.csv
+# Ignore large data folders if you have them
+data/
