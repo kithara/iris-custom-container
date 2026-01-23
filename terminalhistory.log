@@ -1,0 +1,188 @@
+####################### 2026-01-23 ##############################
+(base) jupyter@custom-training-notebook-01:~/projects$ history
+    1  pwd
+    2  ls -al
+    3  clear
+    4  ls -al
+    5  cd ./custom_container
+    6  pwd
+    7  ls -l
+    8  jupyter nbconvert training.ipynb --to python
+    9  jupyter nbconvert Training.ipynb --to python
+   10  cat Training.py
+   11  clear
+   12  pip freeze > test.txt && cat test.txt
+   13  python --version
+   14  clear
+   15  export IMAGE_URI=us-east1-docker.pkg.dev/udemy-gcvertex-01/custom-training-artifacts/iris_custom:v02
+   16  echo $IMAGE_URI
+   17  docker
+   18  docker images
+   19  docker build -f Dockerfile -t ${IMAGE_URI} ./
+   20  cat Dockerfile
+   21  Docker images
+   22  docker images
+   23  gcloud auth configure-docker us-east1-docker.pkg.dev
+   24  docker push ${IMAGE_URI}
+   25  gcloud config get-value account
+   26  gcloud projects add-iam-policy-binding udemy-gcvertex-01     --member="serviceAccount:YOUR_SERVICE_ACCOUNT_EMAIL"     --role="roles/artifactregistry.writer"
+   27  docker push ${IMAGE_URI}
+   28  docker inspect ${IMAGE_URI} --format='{{.Config.Entrypoint}}'
+   29  export IMAGE_URI=us-east1-docker.pkg.dev/udemy-gcvertex-01/custom-training-artifacts/iris_custom:v02
+   30  echo $IMAGE_URI
+   31  docker build -f Dockerfile -t ${IMAGE_URI} ./
+   32  cat Dockerfile
+   33  # reading the entry point 
+   34  docker inspect ${IMAGE_URI} --format='{{.Config.Entrypoint}}'
+   35  Docker images
+   36  docker images
+   37  docker push ${IMAGE_URI}
+   38  ls -l
+   39  chmod +x iris_test.sh
+   40  iris_test.sh
+   41  ./iris_test.sh
+   42  gcloud auth application-default login
+   43  ./iris_test.sh
+   44  gcloud projects add-iam-policy-binding udemy-gcvertex-01 \
+   45      --member="user:YOUR_EMAIL_ADDRESS[B" \
+   46      --role="roles/aiplatform.user"
+   47  ./iris_test.sh
+   48  gcloud auth
+   49  gcloud auth list
+   50  gcloud projects add-iam-policy-binding udemy-gcvertex-01     --member="user:1062955626731-compute@developer.gserviceaccount.com"     --role="roles/aiplatform.user"
+   51  ./iris_test.sh
+   52  ./iris_test.sh
+   53  git config --global user.email "reganjo1955@gmail.com"
+   54  git config --global user.name "kithara"
+   55  git status
+   56  git status
+   57  git remote add origin https://github.com/kithara/iris-custom-container.git
+   58  git branch -M main
+   59  git push -u origin main
+   60  git push -u origin main
+   61  history
+   62  google auth login
+   63  gcloud auth login
+   64  gcloud auth login
+   65  gcloud auth application-default login
+   66  4/0ASc3gC1QrshqFfGr-7p4Iok6VhR1mzEZ-NKJ9MyyONaDZnr5V19HagiOAHMC627VCq7ilA4/0ASc3gC1QrshqFfGr-7p4Iok6VhR1mzEZ-NKJ9MyyONaDZnr5V19HagiOAHMC627VCq7ilA4/0ASc3gC1QrshqFfGr-7p4Iok6VhR1mzEZ-NKJ9MyyONaDZnr5V19HagiOAHMC627VCq7ilA
+   67  ls
+   68  ls -al
+   69  cd prebuilt_container/
+   70  ls -l
+   71  jupyter nbconvert pb_training.ipynb --to python
+   72  cat pb_training.py
+   73  ls -al
+   74  python setup.py --formats=gztar
+   75  python setup.py --format=gztar
+   76  setup.py
+   77  python setup.py --help
+   78  python setup.py sdist --formats=gztar
+   79  gsutil cp dist/trainer-0.1.tar.gz gs://udemy-gcvertex-01-prebuilt_container_training
+   80  gsutil ls gs:udemy-gcvertex-01-prebuilt_container_training
+   81* gsutil ls gs://udemy-gcvertex-01-prebuilt_container_training
+   82  python setup.py sdist --formats=gztar
+   83  python ./trainer/pb_training.py --input_file gs://udemy-gcvertex-01-prebuilt_container_training/IRIS.csv --model_out https://storage.cloud.google.com/udemy-gcvertex-01-prebuilt_container_training/model_output2/
+   84  gsutil cp dist/trainer-0.2.tar.gz gs://udemy-gcvertex-01-prebuilt_container_training
+   85  python ./trainer/pb_training.py --input_file gs://udemy-gcvertex-01-prebuilt_container_training/IRIS.csv --model_out https://storage.cloud.google.com/udemy-gcvertex-01-prebuilt_container_training/model_output2/
+   86  cd ..
+   87  ls -l
+   88  cd custom_container/
+   89  ls -al
+   90  cd ..
+   91  ls -al .git
+   92  ls -al ./git/
+   93  cd .git
+   94  ls -al .git
+   95  ls -al
+   96  cat .gitconfig
+   97  pwd
+   98  ls /.git-credentials
+   99  ls -a ~/ | grep .git-credentials
+  100  ls -al .git-credentisls
+  101  ls -al ~/
+  102  cat .gitconfig
+  103  ls -al .gsutil
+  104  ls -al .git-credentisls
+  105  ls -a ~/ | grep .git-credentials
+  106  git config --global --list
+  107  cd custom_container
+  108  git config --global --list
+  109  cd ..
+  110  git config --global --list
+  111  git config --global credential.helper store
+  112  git config --global --list
+  113  cd custom_container/
+  114  git remote -v
+  115  cd ..
+  116  cd custom_container/
+  117  rm -r .git
+  118  ls -al
+  119  cd .git
+  120  cd ..
+  121  git status
+  122  git add .
+  123  git status
+  124  git commit -m "last commit on this repo"
+  125  git status
+  126  rm -r .git
+  127  rm -rf .git
+  128  ls -al
+  129  cd ..
+  130  ls -al
+  131  mkdir projects
+  132  mv --help
+  133  mv -r custom_container/ ./projects
+  134  mv ~/custom_container ~/projects/
+  135  ls -l
+  136  ls -l
+  137  ls -l projects
+  138  mv ~/prebuilt_container ~/projects/
+  139  ls -l
+  140  cat requirements.txt
+  141  rm requirements.txt
+  142  ls l
+  143  ls -l
+  144  cd projects
+  145  ls -al
+  146  nano README.md
+  147  ls -al
+  148  cat <<EOF > .gitignore
+# Python noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ML noise
+*.pkl
+*.csv
+# Ignore large data folders if you have them
+data/
+EOF
+
+  149  ls -al
+  150  git init
+  151  git status
+  152  git add .
+  153  git commit -m "Initial monorepo setup in projects folder after reorganization."
+  154  git remote add origin https://github.com/kithara/vertex-ai-ml.git
+  155  git push -u origin main
+  156  git push -u origin master
+  157  # Rename your local branch to main
+  158  git branch -m master main
+  159  # Push the 'main' branch to GitHub
+  160  git push -u origin main
+  161  git status
+  162  git push -u origin main --force
+  163  git status
+  164  git add .
+  165  git commit -m "added readme"
+  166  "git status
+"
+  167  git push -u origin main --force
+  168  # Tell your local 'main' to track 'origin/main' instead of 'origin/master'
+  169  git branch --set-upstream-to=origin/main main
+  170  # Delete the 'master' branch on GitHub so it stops confusing things
+  171  git push origin --delete master
+  172  ls -a ~/ | grep .git-credentials
+  173  history
