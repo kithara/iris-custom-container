@@ -1,0 +1,162 @@
+{
+  "components": {
+    "comp-add": {
+      "executorLabel": "exec-add",
+      "inputDefinitions": {
+        "parameters": {
+          "a": {
+            "parameterType": "NUMBER_DOUBLE"
+          },
+          "b": {
+            "parameterType": "NUMBER_DOUBLE"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "parameters": {
+          "result": {
+            "parameterType": "NUMBER_DOUBLE"
+          }
+        }
+      }
+    },
+    "comp-multiply": {
+      "executorLabel": "exec-multiply",
+      "inputDefinitions": {
+        "parameters": {
+          "a": {
+            "parameterType": "NUMBER_DOUBLE"
+          },
+          "b": {
+            "parameterType": "NUMBER_DOUBLE"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "parameters": {
+          "result": {
+            "parameterType": "NUMBER_DOUBLE"
+          }
+        }
+      }
+    }
+  },
+  "defaultPipelineRoot": "gs://udemy-gcvertex-01-pipeline1/pipeline_root1",
+  "deploymentSpec": {
+    "executors": {
+      "exec-add": {
+        "container": {
+          "args": [
+            "--executor_input",
+            "{{$}}",
+            "--function_to_execute",
+            "add"
+          ],
+          "command": [
+            "sh",
+            "-c",
+            "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip || python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1 python3 -m pip install --quiet --no-warn-script-location 'kfp==2.15.2' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"$0\" \"$@\"\n",
+            "sh",
+            "-ec",
+            "program_path=$(mktemp -d)\n\nprintf \"%s\" \"$0\" > \"$program_path/ephemeral_component.py\"\n_KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         \"$program_path/ephemeral_component.py\"                         \"$@\"\n",
+            "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import *\n\ndef add(a: float, b: float) -> NamedTuple(\"Output\", [(\"result\", float)]):\n    # You must return it as a named tuple\n    return (a + b,)\n\n"
+          ],
+          "image": "python:3.10-slim"
+        }
+      },
+      "exec-multiply": {
+        "container": {
+          "args": [
+            "--executor_input",
+            "{{$}}",
+            "--function_to_execute",
+            "multiply"
+          ],
+          "command": [
+            "sh",
+            "-c",
+            "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip || python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1 python3 -m pip install --quiet --no-warn-script-location 'kfp==2.15.2' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"$0\" \"$@\"\n",
+            "sh",
+            "-ec",
+            "program_path=$(mktemp -d)\n\nprintf \"%s\" \"$0\" > \"$program_path/ephemeral_component.py\"\n_KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         \"$program_path/ephemeral_component.py\"                         \"$@\"\n",
+            "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import *\n\ndef multiply(a: float, b: float) -> NamedTuple(\"Output\", [(\"result\", float)]):\n    return (a * b,)\n\n"
+          ],
+          "image": "python:3.10-slim"
+        }
+      }
+    }
+  },
+  "pipelineInfo": {
+    "name": "my-first-pipeline1"
+  },
+  "root": {
+    "dag": {
+      "tasks": {
+        "add": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-add"
+          },
+          "inputs": {
+            "parameters": {
+              "a": {
+                "componentInputParameter": "val_a"
+              },
+              "b": {
+                "componentInputParameter": "val_b"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "add"
+          }
+        },
+        "multiply": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-multiply"
+          },
+          "dependentTasks": [
+            "add"
+          ],
+          "inputs": {
+            "parameters": {
+              "a": {
+                "taskOutputParameter": {
+                  "outputParameterKey": "result",
+                  "producerTask": "add"
+                }
+              },
+              "b": {
+                "componentInputParameter": "val_b"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "multiply"
+          }
+        }
+      }
+    },
+    "inputDefinitions": {
+      "parameters": {
+        "val_a": {
+          "defaultValue": 3.0,
+          "isOptional": true,
+          "parameterType": "NUMBER_DOUBLE"
+        },
+        "val_b": {
+          "defaultValue": 5.0,
+          "isOptional": true,
+          "parameterType": "NUMBER_DOUBLE"
+        }
+      }
+    }
+  },
+  "schemaVersion": "2.1.0",
+  "sdkVersion": "kfp-2.15.2"
+}
