@@ -65,8 +65,7 @@
    63  gcloud auth login
    64  gcloud auth login
    65  gcloud auth application-default login
-   66  4/0ASc3gC1QrshqFfGr-7p4Iok6VhR1mzEZ-NKJ9MyyONaDZnr5V19HagiOAHMC627VCq7ilA4/0ASc3gC1QrshqFfGr-7p4Iok6VhR1mzEZ-NKJ9MyyONaDZnr5V19HagiOAHMC627VCq7ilA4/0ASc3gC1QrshqFfGr-7p4Iok6VhR1mzEZ-NKJ9MyyONaDZnr5V19HagiOAHMC627VCq7ilA
-   67  ls
+***********************************   67  ls
    68  ls -al
    69  cd prebuilt_container/
    70  ls -l
