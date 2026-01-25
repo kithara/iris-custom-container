@@ -17,3 +17,13 @@ git remote add origin https://github.com/kithara/vertex-ai-ml.git
 
 ## 3. Push (One last PAT entry!)
 git push -u origin main
+
+# Projects
+
+## Pipeline1
+this project uses a pair of dummy pyton functions (components) that are added to the pipeline.
+They are add and multiply.
+you can see the ouput in the vertex job window  by clicking on the link once the job.submit was called. 
+
+## Pipleline2
+
