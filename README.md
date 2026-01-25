@@ -20,10 +20,22 @@ git push -u origin main
 
 # Projects
 
-## Pipeline1
+## Recap needed
+
+I need to review the whole course and set up a notebookLM to help me to the study for the role plays.
+They SHOULD have been interspersed throuhout the course, because doing them all at the end is .... hard.
+
+## ML
+
+### custom container
+
+### Prebuilt
+
+### Pipelines 
+#### Pipeline1
 this project uses a pair of dummy pyton functions (components) that are added to the pipeline.
 They are add and multiply.
 you can see the ouput in the vertex job window  by clicking on the link once the job.submit was called. 
 
-## Pipleline2
+#### Pipleline2
 
